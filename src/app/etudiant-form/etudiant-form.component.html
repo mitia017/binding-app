@@ -1,0 +1,47 @@
+<form class="formulaire" (ngSubmit)="onValider()">
+  <h2>Ajouter un étudiant</h2>
+
+  <div class="champ">
+    <label for="nom">Nom</label>
+    <input id="nom" type="text" name="nom" [(ngModel)]="nom" placeholder="Ex : Rakoto">
+  </div>
+
+  <div class="champ">
+    <label for="prenom">Prénom</label>
+    <input id="prenom" type="text" name="prenom" [(ngModel)]="prenom" placeholder="Ex : Hery">
+  </div>
+
+  <div class="champ">
+    <label for="age">Âge</label>
+    <input id="age" type="number" name="age" [(ngModel)]="age" min="1" placeholder="Ex : 22">
+  </div>
+
+  <div class="champ">
+    <label for="filiere">Filière</label>
+    <select id="filiere" name="filiere" [(ngModel)]="filiere">
+      <option *ngFor="let f of filieres" [value]="f">{{ f }}</option>
+    </select>
+  </div>
+
+  <div class="champ champ-case">
+    <input id="actif" type="checkbox" name="actif" [(ngModel)]="actif">
+    <label for="actif">Étudiant actif</label>
+  </div>
+
+  <p class="apercu">
+    Aperçu : <strong>{{ prenom || '...' }} {{ nom || '...' }}</strong>,
+    {{ age || 0 }} ans, filière {{ filiere }},
+    <span [ngClass]="{ 'texte-actif': actif, 'texte-inactif': !actif }">
+      {{ actif ? 'actif' : 'inactif' }}
+    </span>
+  </p>
+
+  <p class="erreur" *ngIf="!formulaireValide">
+    Le nom, le prénom et un âge valide sont obligatoires.
+  </p>
+
+  <div class="actions">
+    <button type="submit" [disabled]="!formulaireValide">Ajouter</button>
+    <button type="button" (click)="reinitialiser()">Réinitialiser</button>
+  </div>
+</form>

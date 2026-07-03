@@ -1,0 +1,15 @@
+<div class="cadre-not-found" *ngIf="estVisible">
+  <h1>{{ codeErreur }}</h1>
+  <h2>{{ titreErreur }}</h2>
+  <p>La page que vous recherchez n'existe pas ou a été déplacée.</p>
+
+  <div class="actions">
+    <button [routerLink]="['/liste']" class="btn-accueil">
+      {{ lienRetourText }}
+    </button>
+
+    <button (click)="onMasquerMessage()" class="btn-masquer">
+      Masquer l'alerte
+    </button>
+  </div>
+</div>

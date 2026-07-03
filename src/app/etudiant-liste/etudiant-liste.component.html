@@ -1,0 +1,41 @@
+<div class="liste-wrapper">
+  <h2>Liste des étudiants</h2>
+
+  <div class="filtres">
+    <input type="text" [(ngModel)]="filtreTexte" placeholder="Rechercher un nom...">
+
+    <select [(ngModel)]="filiereChoisie">
+      <option *ngFor="let filiere of filieresDisponibles" [value]="filiere">{{ filiere }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="etudiantsFiltres.length > 0; else aucunResultat">
+    <ul class="liste-etudiants">
+
+      <li
+        *ngFor="let etudiant of etudiantsFiltres"
+        [ngClass]="{ 'statut-actif': etudiant.actif, 'statut-inactif': !etudiant.actif }"
+        [title]="infobulleTexte"
+        (click)="onClicLigne(etudiant.id)">
+
+        <span class="info-texte">
+          {{ etudiant.prenom }} {{ etudiant.nom }} — Fillière : <strong>{{ etudiant.filiere }}</strong>
+        </span>
+
+        <div class="actions-boutons">
+          <button (click)="onSupprimer(etudiant.id, $event)" class="btn-supprimer">Supprimer</button>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <ng-template #aucunResultat>
+    <p class="message-vide">Aucun étudiant ne correspond à vos critères de recherche.</p>
+  </ng-template>
+
+  <div class="liens-filtres-rapides">
+    <button [routerLink]="['/liste']" [queryParams]="{ filiere: 'Informatique' }">Filtrer Informatique rapidement</button>
+    <button [routerLink]="['/liste']" [queryParams]="{}">Réinitialiser l'URL</button>
+  </div>
+</div>

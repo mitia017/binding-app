@@ -1,0 +1,53 @@
+.cadre-details {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  text-align: center;
+}
+
+.cadre-details h2 {
+  color: #1e293b;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.cadre-details p {
+  font-size: 16px;
+  margin: 12px 0;
+  color: #475569;
+}
+
+.statut-badge-actif {
+  color: #1a7d3a;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #dcf3e3;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.statut-badge-inactif {
+  color: #b4231f;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #f7dede;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.cadre-details a {
+  display: inline-block;
+  margin-top: 25px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.cadre-details a:hover {
+  text-decoration: underline;
+  color: #3498db;
+}

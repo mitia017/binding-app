@@ -1,0 +1,131 @@
+.liste-wrapper {
+  animation: fadeIn 0.3s ease;
+}
+
+.filtres {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filtres input, .filtres select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.filtres input {
+  flex: 1;
+}
+
+.filtres select {
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.liste-etudiants {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.liste-etudiants li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border-left: 5px solid #bdc3c7;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.liste-etudiants li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.liste-etudiants li.statut-actif {
+  border-left-color: #2ecc71;
+  background: #f4fbf7;
+}
+
+.liste-etudiants li.statut-inactif {
+  border-left-color: #e74c3c;
+  background: #fdf5f4;
+}
+
+.info-texte {
+  font-size: 15px;
+}
+
+.actions-boutons {
+  display: flex;
+  gap: 10px;
+}
+
+.actions-boutons button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.btn-voir {
+  background: #3498db;
+  color: white;
+}
+
+.btn-voir:hover {
+  background: #2980b9;
+}
+
+.btn-supprimer {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-supprimer:hover {
+  background: #c0392b;
+}
+
+.message-vide {
+  color: #7f8c8d;
+  font-style: italic;
+  padding: 20px 0;
+}
+
+.liens-filtres-rapides {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.liens-filtres-rapides button {
+  background: #ebf5fb;
+  color: #2980b9;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.liens-filtres-rapides button:hover {
+  background: #d4e6f1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

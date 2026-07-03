@@ -1,0 +1,20 @@
+<div *ngIf="etudiant; else introuvable" [ngClass]="classeAlerte">
+  <h2>Fiche de l'étudiant ID : {{ idDepuisUrl }}</h2>
+  <p><strong>Nom complet :</strong> {{ etudiant.prenom }} {{ etudiant.nom }}</p>
+  <p><strong>Filière :</strong> {{ etudiant.filiere }}</p>
+
+  <p [title]="bulleStatut">
+    <strong>Statut de l'étudiant : </strong>
+    <span [ngClass]="{ 'statut-badge-actif': etudiant.actif, 'statut-badge-inactif': !etudiant.actif }">
+      {{ etudiant.actif ? 'Actif' : 'Inactif' }}
+    </span>
+  </p>
+
+  <br>
+  <a routerLink="/liste">Retourner à la liste</a>
+</div>
+
+<ng-template #introuvable>
+  <p>Aucun étudiant trouvé avec l'identifiant {{ idDepuisUrl }}.</p>
+  <a routerLink="/liste">Retour à la liste</a>
+</ng-template>
